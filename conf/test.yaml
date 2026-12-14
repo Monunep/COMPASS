@@ -1,0 +1,14 @@
+defaults:
+  - _self_
+  - hydra: or
+api_key: None
+task_name: complexor
+llm: deepseek-chat
+path: ./data/testset_ComplexOR_copy.jsonl
+outpath: ./test_results/${task_name}/${llm}/latest/
+url: https://api.deepseek.com/v1/
+template_path: dag_map/dag.jsonl
+dag_path: dag_map/dag_mapping.jsonl
+dqn_checkpoint_dir: dqn_checkpoints
+llm_prior_lambda: 0.3
+max_leaves: 2

@@ -1,0 +1,42 @@
+defaults:
+  - _self_
+  - hydra: or
+api_key: None
+task_name: or_intruct
+llm: deepseek-chat
+path: ./data/OR-Instruct-Data-3K.json
+outpath: ./train_results/${task_name}/${llm}/${now:%m-%d-%H-%M-%S}/
+url: https://api.deepseek.com/v1/
+template_path: dag_map/dag.jsonl
+dag_path: dag_map/dag_mapping.jsonl
+dqn_checkpoint_dir: dqn_checkpoints
+gamma: 0.95
+n_train_steps: 8
+checkpoint_every: 10
+problem_dim: 384
+node_embed_dim: 64
+max_nodes: 500
+hidden_dim: 256
+lr: 0.0003
+epsilon_start: 1.0
+epsilon_end: 0.05
+epsilon_decay: 0.9995
+target_update_freq: 20
+batch_size: 32
+buffer_capacity: 50000
+transformer_model: "sentence-transformers/all-MiniLM-L6-v2"
+llm_prior_lambda: 0.3
+reward_blend_alpha: 0.3
+dag_update_min_steps: 1600
+dag_update_eps_threshold: 0.4
+max_leaves: 2
+num_epochs: 2
+eval_every: 50
+max_retries_per_problem: 2
+retry_delay: 3
+use_prioritized_replay: true
+per_alpha: 0.6
+per_beta_start: 0.4
+per_beta_end: 1.0
+per_beta_steps: 13600
+per_epsilon: 0.000001
